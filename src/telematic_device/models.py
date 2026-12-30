@@ -105,6 +105,7 @@ class Vehicle:
         if not isinstance(self.timestamp, datetime):
             raise TypeError("timestamp must be datetime")
 
+
 @dataclass
 class Telemetry:
     speed: int
@@ -141,6 +142,7 @@ class Telemetry:
         if not isinstance(self.device, Device):
             raise TypeError("device must be a Device object")
 
+
 @dataclass
 class DeviceInstallation:
     device: Device
@@ -164,6 +166,7 @@ class DeviceInstallation:
         
         if self.removed_at is not None and self.removed_at < self.installed_at:
             raise ValueError("the device has not been installed yet")
+
 
 @dataclass
 class InstallationManager:
